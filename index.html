@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Certificados</title>
+    <style>
+        * {margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif;}
+
+        body {
+            background-color: #f8f5f0;
+            background-image: linear-gradient(rgba(150, 20, 40, 0.02), rgba(150, 20, 40, 0.05));
+            padding: 20px;
+        }
+
+        .contenedor {
+            background: #ffffff;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 30px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        /* ENCABEZADO BIEN CENTRADITO */
+        .encabezado {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .gobierno {
+            color: #961428;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .titulo-principal {
+            color: #333;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitulo {
+            color: #961428;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* CAJITA DEL FOLIO — TOTALMENTE CENTRADA */
+        .caja-validacion {
+            text-align: center;
+            padding: 40px 20px;
+            margin: 0 auto;
+            max-width: 450px;
+        }
+
+        .caja-validacion h3 {
+            color: #961428;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        input {
+            padding: 12px;
+            margin: 8px auto;
+            width: 100%;
+            max-width: 320px;
+            border: 2px solid #961428;
+            border-radius: 4px;
+            font-size: 15px;
+            text-align: center;
+            text-transform: uppercase;
+            display: block;
+        }
+
+        button {
+            background-color: #961428;
+            color: white;
+            padding: 10px 30px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background-color: #7a1020;
+        }
+
+        .error {
+            color: #961428;
+            margin-top: 15px;
+            font-weight: bold;
+            display: none;
+        }
+
+        /* BARRAS Y DATOS */
+        .barra-roja {
+            background-color: #961428;
+            color: #fff;
+            text-align: center;
+            padding: 8px;
+            font-weight: bold;
+            margin: 20px 0 5px 0;
+            font-size: 15px;
+            text-transform: uppercase;
+        }
+
+        .barra-dorada {
+            background-color: #e8b84a;
+            height: 6px;
+            margin-bottom: 15px;
+        }
+
+        .fila {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 5px 0;
+            font-size: 14px;
+        }
+
+        .columna {
+            flex: 1;
+            min-width: 250px;
+            padding: 4px 8px;
+        }
+
+        .etiqueta {
+            font-weight: bold;
+            color: #444;
+            display: inline-block;
+            min-width: 160px;
+        }
+
+        .fecha-consulta {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .reloj {
+            text-align: right;
+            font-weight: bold;
+            color: #961428;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        /* LOS DATOS APARECEN DESPUÉS */
+        #datosCertificado {
+            display: none;
+        }
+
+        .validado {
+            margin-top: 30px;
+            padding: 20px;
+            text-align: center;
+            background: #f0f7f3;
+            border: 3px solid #006847;
+            border-radius: 8px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #006847;
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+
+    <!-- 1️⃣ ENCABEZADO → CENT
